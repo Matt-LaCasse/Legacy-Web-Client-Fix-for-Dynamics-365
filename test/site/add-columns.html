@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mock Add Columns dialog</title></head>
+<body>
+<p>Copies the Web Client's own XSLT wrapper: Mscrm.XslTemplate picks Mscrm.XslProcessor only when window.XSLTProcessor exists, and calls transformToFragment(input, input) with the XML input document as owner, then serializes the fragment and assigns it to innerHTML.</p>
+<div id="FieldList"></div>
+<script>
+  function loadXml(url) { var x = new XMLHttpRequest(); x.open('GET', url, false); x.send(); return new DOMParser().parseFromString(new XMLSerializer().serializeToString(x.responseXML), 'text/xml'); }
+  function XslProcessor(stylesheet) { this._parameters = {}; this._stylesheet = stylesheet; }
+  XslProcessor.prototype = {
+    addParameter: function (name, value) { this._parameters[name] = value; },
+    transform: function () {
+      var p = new XSLTProcessor();
+      p.importStylesheet(this._stylesheet);
+      for (var k in this._parameters) p.setParameter(null, k, this._parameters[k]);
+      var frag = p.transformToFragment(this.input, this.input);
+      this.output = new XMLSerializer().serializeToString(frag);
+      return this.output;
+    }
+  };
+  function createProcessor(stylesheet) {
+    if (window.XSLTProcessor) return new XslProcessor(stylesheet);
+    throw new Error('Falls back to the Internet Explorer processor (ActiveXObject), which fails');
+  }
+  var input = new DOMParser().parseFromString(
+    '<fields><field name="revenue" displayname="Annual Revenue" datatype="money"/><field name="name" displayname="Account Name" datatype="nvarchar"/><field name="accountnumber" displayname="account Number" datatype="nvarchar"/></fields>',
+    'text/xml');
+  window.results = {};
+  try {
+    var proc = createProcessor(loadXml('xsl/field-list.xsl'));
+    proc.input = input;
+    proc.addParameter('sortColumnName', 'displayname');
+    proc.addParameter('languageName', 'en');
+    proc.addParameter('sortOrder', 'ascending');
+    proc.transform();
+    document.getElementById('FieldList').innerHTML = proc.output;
+    results.html = 'ok';
+  } catch (e) { results.html = 'error: ' + e.message; }
+  try {
+    var proc2 = createProcessor(loadXml('xsl/to-xml.xsl'));
+    proc2.input = input;
+    results.xml = proc2.transform();
+  } catch (e) { results.xml = 'error: ' + e.message; }
+</script>
+</body></html>

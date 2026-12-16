@@ -1,0 +1,105 @@
+{
+  "manifest_version": 3,
+  "name": "Legacy Web Client Fix for Dynamics 365",
+  "version": "0.1.0",
+  "description": "Restores XSLT on Dynamics 365 / Dataverse legacy Web Client pages now that Chrome and Edge removed it.",
+  "minimum_chrome_version": "119",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Legacy Web Client Fix for Dynamics 365: settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.crm.dynamics.com/*",
+        "https://*.crm2.dynamics.com/*",
+        "https://*.crm3.dynamics.com/*",
+        "https://*.crm4.dynamics.com/*",
+        "https://*.crm5.dynamics.com/*",
+        "https://*.crm6.dynamics.com/*",
+        "https://*.crm7.dynamics.com/*",
+        "https://*.crm8.dynamics.com/*",
+        "https://*.crm9.dynamics.com/*",
+        "https://*.crm10.dynamics.com/*",
+        "https://*.crm11.dynamics.com/*",
+        "https://*.crm12.dynamics.com/*",
+        "https://*.crm13.dynamics.com/*",
+        "https://*.crm14.dynamics.com/*",
+        "https://*.crm15.dynamics.com/*",
+        "https://*.crm16.dynamics.com/*",
+        "https://*.crm17.dynamics.com/*",
+        "https://*.crm18.dynamics.com/*",
+        "https://*.crm19.dynamics.com/*",
+        "https://*.crm20.dynamics.com/*",
+        "https://*.crm21.dynamics.com/*",
+        "https://*.crm22.dynamics.com/*",
+        "https://*.crm23.dynamics.com/*",
+        "https://*.crm24.dynamics.com/*",
+        "https://*.crm25.dynamics.com/*",
+        "https://*.crm.microsoftdynamics.us/*",
+        "https://*.crm.appsplatform.us/*",
+        "https://*.crm.dynamics.cn/*"
+      ],
+      "js": [
+        "page/xslt-dynamics.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.crm.dynamics.com/*",
+        "https://*.crm2.dynamics.com/*",
+        "https://*.crm3.dynamics.com/*",
+        "https://*.crm4.dynamics.com/*",
+        "https://*.crm5.dynamics.com/*",
+        "https://*.crm6.dynamics.com/*",
+        "https://*.crm7.dynamics.com/*",
+        "https://*.crm8.dynamics.com/*",
+        "https://*.crm9.dynamics.com/*",
+        "https://*.crm10.dynamics.com/*",
+        "https://*.crm11.dynamics.com/*",
+        "https://*.crm12.dynamics.com/*",
+        "https://*.crm13.dynamics.com/*",
+        "https://*.crm14.dynamics.com/*",
+        "https://*.crm15.dynamics.com/*",
+        "https://*.crm16.dynamics.com/*",
+        "https://*.crm17.dynamics.com/*",
+        "https://*.crm18.dynamics.com/*",
+        "https://*.crm19.dynamics.com/*",
+        "https://*.crm20.dynamics.com/*",
+        "https://*.crm21.dynamics.com/*",
+        "https://*.crm22.dynamics.com/*",
+        "https://*.crm23.dynamics.com/*",
+        "https://*.crm24.dynamics.com/*",
+        "https://*.crm25.dynamics.com/*",
+        "https://*.crm.microsoftdynamics.us/*",
+        "https://*.crm.appsplatform.us/*",
+        "https://*.crm.dynamics.cn/*"
+      ],
+      "js": [
+        "page/config-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

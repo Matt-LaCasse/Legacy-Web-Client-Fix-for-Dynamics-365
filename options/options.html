@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legacy Web Client Fix for Dynamics 365: settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>Legacy Web Client Fix for Dynamics 365</h1>
+  <p class="lead">Restores XSLT on legacy Web Client pages in Dynamics 365 and Dataverse, such as the classic workflow designer, legacy Advanced Find and the form editor.</p>
+
+  <section>
+    <h2>Where it runs</h2>
+    <p>Only on Dynamics 365 online orgs: <code>*.crm.dynamics.com</code>, the regional <code>crmN</code> hosts, GCC High, DoD and China. It never runs on other sites.</p>
+  </section>
+
+  <section>
+    <h2>Troubleshooting</h2>
+    <label class="toggle"><input id="debug" type="checkbox"> Log every XSLT transform to the console</label>
+    <p class="hint">Reload the Dynamics page after changing this. Then open DevTools (F12) on the page and filter the console by <code>Legacy Web Client Fix</code>. In the console, <code>__legacyWebClientFix</code> shows what the current frame did.</p>
+  </section>
+
+</main>
+<script src="options.js"></script>
+</body>
+</html>

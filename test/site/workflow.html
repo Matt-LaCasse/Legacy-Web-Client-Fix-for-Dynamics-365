@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Fake legacy Select Fields dialog</title></head>
+<body>
+<p>Mimics how the legacy Web Client renders a dialog: synchronous XHR for the XML and XSL, then a synchronous XSLTProcessor call.</p>
+<div id="out"></div>
+<div id="frame-out"></div>
+<script>
+  function loadSync(url) { var x = new XMLHttpRequest(); x.open('GET', url, false); x.send(); return x.responseXML; }
+  window.results = {};
+  try {
+    var p = new XSLTProcessor();
+    p.importStylesheet(loadSync('xsl/select-fields.xsl'));
+    p.setParameter(null, 'title', 'Select Fields');
+    document.getElementById('out').appendChild(p.transformToFragment(loadSync('fields.xml'), document));
+    results.main = 'ok';
+  } catch (e) { results.main = 'error: ' + e.message; }
+
+  // Script-created about:blank iframe using its own XSLTProcessor.
+  var f = document.createElement('iframe');
+  document.body.appendChild(f);
+  try {
+    var W = f.contentWindow;
+    var p2 = new W.XSLTProcessor();
+    p2.importStylesheet(loadSync('report.xsl'));
+    var doc = p2.transformToDocument(new DOMParser().parseFromString('<report title="in iframe"/>', 'application/xml'));
+    results.frame = doc.getElementById('report-title').textContent;
+  } catch (e) { results.frame = 'error: ' + e.message; }
+</script>
+</body></html>

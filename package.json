@@ -1,0 +1,15 @@
+{
+  "name": "legacy-web-client-fix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser extension that restores XSLT on Dynamics 365 / Dataverse legacy Web Client pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node test/run-tests.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  },
+  "license": "UNLICENSED"
+}

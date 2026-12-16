@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<entity name="account">
+  <attribute name="name" displayname="Account Name" selected="true"/>
+  <attribute name="telephone1" displayname="Main Phone" selected="false"/>
+  <attribute name="emailaddress1" displayname="Email" selected="true"/>
+</entity>
