@@ -71,22 +71,24 @@ and frame, including script-created `about:blank` dialog frames. The script:
 
 If a browser still has native XSLT, the extension does nothing there.
 
-## Install (Chrome or Edge, unpacked)
+## Install
 
-1. Open `chrome://extensions` (or `edge://extensions`).
-2. Turn on **Developer mode**.
-3. Click **Load unpacked** and select this folder (the one with `manifest.json`).
-4. Reload any open Dynamics tabs.
+1. Add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/legacy-web-client-fix-for/cpmdcemcgkahhcbllhbfafneaelnejbi).
+   In Edge, choose **Allow extensions from other stores** first.
+2. Reload any open Dynamics tabs.
+
+To deploy it to an organization, add this value to the
+`ExtensionInstallForcelist` policy in Chrome or Edge:
+
+```
+cpmdcemcgkahhcbllhbfafneaelnejbi;https://clients2.google.com/service/update2/crx
+```
 
 The extension runs automatically on Dynamics 365 online orgs:
 `*.crm.dynamics.com`, the regional `*.crmN.dynamics.com` hosts, GCC High
 (`*.crm.microsoftdynamics.us`), DoD (`*.crm.appsplatform.us`) and China
 (`*.crm.dynamics.cn`). It doesn't run anywhere else; on-premises servers and
 custom domains aren't supported.
-
-If your organization blocks unpacked extensions, it can deploy the extension
-through `ExtensionInstallForcelist` from an internal update URL, or publish it
-privately to the Chrome Web Store or Edge Add-ons.
 
 ## Check that it works
 
@@ -107,6 +109,10 @@ npm install      # playwright-core, for the tests only
 npm run build    # rebuilds page/xslt-dynamics.js from src/ and vendor/
 npm test         # end-to-end test in Chrome with XSLT disabled
 ```
+
+To run your copy, open `chrome://extensions` or `edge://extensions`, turn on
+**Developer mode**, click **Load unpacked** and select the folder that holds
+`manifest.json`.
 
 - `src/options-prelude.js`: settings for the polyfill.
 - `src/xml-documents.js`: `<?xml-stylesheet?>` handling, adapted from
